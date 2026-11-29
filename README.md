@@ -2,6 +2,8 @@
 
 液位与姿态传感器监测及喷淋联动上位机 —— 基于 Qt Widgets + Qt Charts 的 Modbus 主站软件，同时支持 **RS485 串口 RTU** 与 **Modbus TCP** 两种链路，轮询 1~8 号从机，实时显示液位、姿态与告警状态，并可下发喷淋、复位、阈值指令，数据本地落库（SQLite）。
 
+![主界面（未连接状态）](docs/host-demo.png)
+
 ## 功能特性
 
 - **双链路连接**：串口 RTU（115200 / 9600，8N1）与 Modbus TCP 共用同一套寄存器模型，界面切换即可。
@@ -17,6 +19,8 @@
 ```
 qt_liquid-tilt-host/
 ├── .qtcreator/             # Qt Creator 本地工程配置（driver.pro.user：构建套件、运行设置）
+├── docs/
+│   └── host-demo.png       # 主界面截图
 ├── driver.pro              # qmake 工程文件（widgets/serialport/serialbus/charts/sql/network）
 ├── main.cpp                # 程序入口
 ├── widget.h / widget.cpp   # 主界面：连接、控制、表格、曲线、日志
